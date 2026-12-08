@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NightGuard Surveillance System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <!-- SIMPLE TOPBAR -->
+    <header class="topbar">
+        <div class="topbar-left">
+            <span class="brand-title">NIGHTGUARD</span>
+            <span class="system-status-tag" id="systemStatus">ONLINE</span>
+        </div>
+
+        <div class="topbar-center">
+            <span class="hud-text" id="currentDateTime">--:--:--</span>
+            <span class="hud-divider">|</span>
+            <span class="hud-text" id="cameraStatus">Camera: Active</span>
+            <span class="hud-divider">|</span>
+            <span class="hud-text" id="emailDispatchStatus">Email Target: xx@gmail.com</span>
+        </div>
+
+        <div class="topbar-right">
+            <button class="btn btn-sm btn-outline" id="btnTestAutomation" title="Trigger daemon thread: opens Gmail, pastes recorded activity, and sends the human-detection alert">
+                Test Automation (Send Image &amp; Details)
+            </button>
+            <button class="btn btn-sm btn-secondary" id="notificationBtn">
+                Alerts <span class="badge" id="notifBadge" style="display:none;">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN APP LAYOUT -->
+    <div class="app-layout">
+        <!-- SIMPLE TEXT SIDEBAR -->
+        <aside class="sidebar">
+            <nav class="sidebar-nav">
+                <a href="#media" class="nav-item active" data-page="media">1. Image Analysis</a>
+                <a href="#monitoring" class="nav-item" data-page="monitoring">2. Live Camera Analysis</a>
+                <a href="#alerts" class="nav-item" data-page="alerts">3. Incident History <span class="badge badge-alert" id="navAlertCount">0</span></a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="system-tag">Daemon Automation: Enabled</div>
+                <div class="system-tag">Gmail Alerts: xx@gmail.com</div>
+            </div>
+        </aside>
+
+        <!-- MAIN VIEW CONTAINER -->
+        <main class="content-container" id="mainContent">
+            <!-- Rendered by JS -->
+        </main>
+    </div>
+
+    <!-- NOTIFICATION SLIDE-OUT PANEL -->
+    <div class="notification-panel" id="notificationPanel">
+        <div class="notif-header">
+            <h3>Incident Notifications</h3>
+            <button class="btn-close" id="closeNotifBtn">&times;</button>
+        </div>
+        <div class="notif-list" id="notifList">
+            <div class="empty-state-small">No recent incidents.</div>
+        </div>
+    </div>
+
+    <!-- TOAST CONTAINER -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- MODAL CONTAINER -->
+    <div class="modal-backdrop" id="modalBackdrop" style="display:none;">
+        <div class="modal-window" id="modalWindow">
+            <div class="modal-header">
+                <h3 id="modalTitle">Incident Snapshot</h3>
+                <button class="btn-close" id="modalCloseBtn">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+            <div class="modal-footer" id="modalFooter"></div>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

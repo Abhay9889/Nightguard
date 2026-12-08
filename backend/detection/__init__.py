@@ -1,0 +1,3 @@
+"""
+NightGuard AI — Detection Package
+"""
